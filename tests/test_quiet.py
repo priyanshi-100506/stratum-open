@@ -349,7 +349,7 @@ def test_a_long_list_says_how_many_it_left_out():
     assert "\n- and 9 more.\n\n</details>" in body
 
 
-def test_non_quiet_summary_discloses_off_line_findings_not_shown():
+def test_with_quiet_off_a_long_list_says_how_many_it_left_out():
     findings = [check_finding(n) for n in range(1, 21)]
     body = summary(findings, policy=parse_policy("review:\n  quiet: false\n"))
 
