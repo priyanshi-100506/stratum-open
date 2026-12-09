@@ -458,6 +458,10 @@ def _write_sarif(path: str | None, findings: list[Finding]) -> None:
 
 
 def _record(args) -> int:
+    try:
+        _git(args.repo, "rev-parse", "--verify", "--end-of-options", f"{args.ref}^{{commit}}")
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as exc:
+        sys.exit(f"Couldn't read {args.repo} at {args.ref}: {describe_subprocess_error(exc, 300)}")
     # The project's settings, as `/stratum record` reads them: the policy on the default branch.
     policy = parse_policy(_git_or_none(args.repo, "show", f"{args.ref}:{POLICY_PATH}"))
     _policy_notes(policy)
